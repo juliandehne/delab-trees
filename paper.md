@@ -107,9 +107,15 @@ course of the scientific work it supports; the substantive implementation dates 
 preparing the library for JOSS publication, the AI coding assistant Claude Code was
 used in a limited, non-functional capacity only: cleaning up the documentation and the
 package metadata files, and assisting with refactoring the dependency declarations and
-the test pipeline. No part of the library's analytical or algorithmic functionality was
-authored by an AI system; all such code is hand-written and was validated during the
-underlying research.
+the test pipeline. The analytical and algorithmic functionality was not authored by an AI
+system; it is hand-written and was validated during the underlying research.
+
+During the JOSS review, about two years after the original development, Claude Code
+(Anthropic) was also used for troubleshooting and bug fixing. It helped to locate and fix
+the defects reported by the reviewers (for example in the flow-pair sentiment check, the
+averaging of author metrics, and the removal of trees from the manager), to make
+TensorFlow an optional dependency, and to write regression tests for these fixes. The
+author reviewed and tested every change before it was merged.
 
 # Acknowledgements
 

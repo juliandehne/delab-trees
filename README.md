@@ -6,6 +6,8 @@ A library to analyze conversation trees.
 
 -  install python version 3.9
 -  pip install delab_trees
+-  for the RB and PB vision models (`get_rb_vision()`, `get_pb_vision()`), which need TensorFlow:
+   pip install delab_trees[vision]
 
 ## Learning Resource
 
@@ -37,6 +39,11 @@ The trees are loaded from tables like this:
 |  7 |         2 |         4 |           3 | john        | I am John   | 2017-01-01 04:00:00 |
 
 This dataset contains two conversational trees with four posts each.
+
+Two columns are optional and only read by `as_flow_duo()`: `sentiment_value` (used with
+`metric="sentiment"`, the default) and `toxic_value` (used with `metric="toxicity"`). If the column
+for the chosen metric is missing, `as_flow_duo()` raises a `ValueError`; missing values in the
+column are skipped. All other functions work without these columns.
 
 Currently, you need to import conversational tables as a pandas dataframe like this:
 
@@ -101,7 +108,7 @@ print("Table representation of tree:\n", tree.df)
 You can now analyze the reply trees basic metrics:
 
 ```python
-from delab_trees.main import get_test_tree
+from delab_trees.test_data_manager import get_test_tree
 from delab_trees.delab_tree import DelabTree
 
 test_tree : DelabTree = get_test_tree()
@@ -193,6 +200,22 @@ manager = get_test_manager()
 rb_vision_dictionary = manager.get_rb_vision() # predict an author having seen a post
 pb_vision_dictionary = manager.get_pb_vision() # predict an author to write the next post
 ```
+
+## Running the tests
+
+```
+pip install -e .
+python -m unittest discover -s tests -p '*_tests.py' -v
+```
+
+## Contributing, reporting issues and getting help
+
+- **Report a bug or ask a question:** open an issue at
+  https://github.com/juliandehne/delab-trees/issues. For bugs, please include the delab_trees and
+  Python versions and a small table that reproduces the problem.
+- **Contribute:** fork the repository, make your change on a branch, add or update a test in
+  `tests/`, check that the test suite passes, and open a pull request against `main`.
+  See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## How to cite
 

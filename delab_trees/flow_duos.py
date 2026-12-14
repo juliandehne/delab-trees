@@ -1,4 +1,5 @@
 import logging
+import math
 
 from delab_trees.delab_post import DelabPost
 
@@ -8,6 +9,17 @@ logger = logging.getLogger(__name__)
 min_length_flows = 8
 min_post_branching = 3
 min_pre_branching = 3
+
+
+def _metric_value(post: DelabPost, metric: str):
+    """Returns the post's value for the metric, or None if the post has no value (missing or NaN)."""
+    attribute = "toxic_value" if metric == "toxicity" else "sentiment_value"
+    if not hasattr(post, attribute):
+        raise ValueError(f"as_flow_duo(metric='{metric}') needs a '{attribute}' column in the input table.")
+    value = getattr(post, attribute)
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return None
+    return value
 
 
 class FLowDuo:
@@ -84,26 +96,16 @@ def compute_highest_flow_delta(candidate_flows: list[(str, list[DelabPost])], me
                 else:
                     pos_toxicity = 0
                     for positive_tweet in posts:
-                        if metric == "toxicity":
-                            if not hasattr(pos_toxicity, "toxic_value"):
-                                raise Exception("INITIAL DATA needs column toxic_value!")
-                            if positive_tweet.toxic_value is not None:
-                                pos_toxicity += positive_tweet.toxic_value
-                        else:
-                            if not hasattr(pos_toxicity, "sentiment_value"):
-                                raise Exception("INITIAL DATA needs column sentiment_value!")
-                            if positive_tweet.sentiment_value is not None:
-                                pos_toxicity += positive_tweet.sentiment_value
+                        value = _metric_value(positive_tweet, metric)
+                        if value is not None:
+                            pos_toxicity += value
                     pos_toxicity = pos_toxicity / len(posts)
 
                     neg_toxicity = 0
                     for neg_tweet in posts_2:
-                        if metric == "toxicity":
-                            if neg_tweet.toxic_value is not None:
-                                neg_toxicity += neg_tweet.toxic_value
-                        else:
-                            if neg_tweet.sentiment_value is not None:
-                                neg_toxicity += neg_tweet.sentiment_value
+                        value = _metric_value(neg_tweet, metric)
+                        if value is not None:
+                            neg_toxicity += value
                     neg_toxicity = neg_toxicity / len(posts_2)
 
                     if metric == "toxicity":

@@ -37,13 +37,15 @@ setup(
         "pandas~=1.5.3",
         "networkx~=2.8",
         "scikit-learn",
-        "keras",
         "matplotlib~=3.4.3",
-        "tensorflow",
         "tqdm",
         "pytest==7.1.2",
         "jupyter"
     ],
+    extras_require={
+        # only needed for TreeManager.get_rb_vision() and TreeManager.get_pb_vision()
+        "vision": ["tensorflow", "keras"],
+    },
     python_requires='>=3.9, <3.10',  # Allows all Python 3.9.x versions
     setup_requires=[
         "setuptools>=64"
