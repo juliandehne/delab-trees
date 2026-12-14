@@ -118,9 +118,8 @@ class TreeManager:
         return flow_results
 
     def remove(self, tree_id):
-        self.df = self.df.drop(self.df[self.df[TABLE.COLUMNS.TREE_ID] == tree_id].index)
-        # self.trees = {key: value for key, value in self.trees.items() if key != tree_id}
-        # del self.trees[tree_id]
+        self.df = self.df[self.df[TABLE.COLUMNS.TREE_ID] != tree_id]
+        self.trees.pop(tree_id, None)
 
     def keep(self, tree_ids):
         self.df = self.df.drop(self.df[~self.df[TABLE.COLUMNS.TREE_ID].isin(tree_ids)].index)
@@ -251,8 +250,7 @@ class TreeManager:
                 to_remove.append(tree_id)
         for elem in to_remove:
             self.trees.pop(elem)
-            # self.df = self.df.drop(self.df[self.df['tree_id'] == elem].index)
-        self.df.drop(self.df['tree_id'].isin(to_remove).index, inplace=True)
+        self.df = self.df[~self.df[TABLE.COLUMNS.TREE_ID].isin(to_remove)]
 
     def attach_orphans(self):
         """
