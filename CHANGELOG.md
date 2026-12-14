@@ -19,8 +19,9 @@ The version reviewed at JOSS (openjournals/joss-reviews#11652). It replaces 0.4.
 
 ### Changed
 
-- `import delab_trees` no longer loads TensorFlow; it is imported only by `get_rb_vision()` and
-  `get_pb_vision()`.
+- TensorFlow and Keras are an optional extra: `pip install delab_trees[vision]`. They are only
+  needed for `get_rb_vision()` and `get_pb_vision()`, which raise an `ImportError` naming the extra
+  if they are missing. `import delab_trees` no longer loads TensorFlow.
 - The `sentiment_value`/`toxic_value` columns are documented as optional; a missing column raises
   a `ValueError` in `as_flow_duo()`.
 

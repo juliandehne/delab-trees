@@ -17,6 +17,7 @@ feature requests and usage questions. A helpful bug report contains
 
 1. Fork the repository and create a branch from `main`.
 2. Install the package in editable mode with Python 3.9: `pip install -e .`
+   (add `[vision]`, i.e. `pip install -e .[vision]`, to work on the TensorFlow-based RB/PB models).
 3. Make your change. Add a test in `tests/` (files are named `*_tests.py`) that fails without
    your change and passes with it.
 4. Run the test suite:

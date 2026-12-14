@@ -6,6 +6,8 @@ A library to analyze conversation trees.
 
 -  install python version 3.9
 -  pip install delab_trees
+-  for the RB and PB vision models (`get_rb_vision()`, `get_pb_vision()`), which need TensorFlow:
+   pip install delab_trees[vision]
 
 ## Learning Resource
 

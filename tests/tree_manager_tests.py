@@ -31,3 +31,17 @@ class ImportTestCase(unittest.TestCase):
         code = "import sys, delab_trees; sys.exit('tensorflow' in sys.modules or 'keras' in sys.modules)"
         result = subprocess.run([sys.executable, "-c", code])
         assert result.returncode == 0
+
+    def test_vision_without_tensorflow_names_the_extra(self):
+        # tensorflow is an optional extra: without it, get_rb_vision() says how to install it
+        import subprocess
+        import sys
+        code = ("import sys; sys.modules['tensorflow'] = None; sys.modules['keras'] = None\n"
+                "from delab_trees.test_data_manager import get_test_manager\n"
+                "try:\n"
+                "    get_test_manager().get_rb_vision()\n"
+                "except ImportError as e:\n"
+                "    sys.exit(0 if 'delab_trees[vision]' in str(e) else 1)\n"
+                "sys.exit(2)")
+        result = subprocess.run([sys.executable, "-c", code], capture_output=True)
+        assert result.returncode == 0, result.stderr.decode(errors="replace")[-2000:]
