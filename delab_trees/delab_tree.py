@@ -511,8 +511,8 @@ class DelabTree:
         g = self.as_author_interaction_graph()
         closeness_centrality = statistics.mean(nx.closeness_centrality(g).values())
         katz_centrality = statistics.mean(nx.katz_centrality(g).values())
-        betweenness_centrality = statistics.mean(nx.betweenness_centrality(g))
-        baseline_author_vision = statistics.mean(self.get_baseline_author_vision())
+        betweenness_centrality = statistics.mean(nx.betweenness_centrality(g).values())
+        baseline_author_vision = statistics.mean(self.get_baseline_author_vision().values())
         metric = AuthorMetric(closeness_centrality, betweenness_centrality, katz_centrality, baseline_author_vision)
         return metric
 

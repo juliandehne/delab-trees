@@ -88,3 +88,15 @@ class DelabTreeConstructionTestCase(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AverageAuthorMetricsTestCase(unittest.TestCase):
+
+    def test_average_author_metrics_are_means_of_values(self):
+        # issue #6: betweenness and baseline vision were averaged over the author ids
+        import statistics
+        tree: DelabTree = get_test_tree()
+        per_author = tree.get_author_metrics().values()
+        average = tree.get_average_author_metrics()
+        assert average.betweenness_centrality == statistics.mean(m.betweenness_centrality for m in per_author)
+        assert average.baseline_author_vision == statistics.mean(m.baseline_author_vision for m in per_author)
