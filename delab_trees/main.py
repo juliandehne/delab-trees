@@ -22,8 +22,6 @@ from delab_trees.parallel_utils import compute_optimal_cpu_count, create_trees_f
     create_trees_from_grouped_helper, compute_tre_map_f
 from delab_trees.preperation_alg_pb import prepare_pb_data
 from delab_trees.preperation_alg_rb import prepare_rb_data
-from delab_trees.training_alg_pb import train_pb
-from delab_trees.training_alg_rb import train_rb
 
 logger = logging.getLogger(__name__)
 
@@ -284,6 +282,8 @@ class TreeManager:
             with open("rb_prepared_data.pkl", 'rb') as f:
                 data = pickle.load(f)
         assert data.empty is False, "There was a mistake during the preparation of the data for the rb algorithm"
+        # imported here so that TensorFlow is only loaded when the RB model is used
+        from delab_trees.training_alg_rb import train_rb
         applied_model, trained_model, features = train_rb(data)
         result = applied_model.pivot(columns='conversation_id', index='author', values="predictions").to_dict()
         return result
@@ -308,6 +308,8 @@ class TreeManager:
             with open("pb_prepared_data.pkl", 'rb') as f:
                 data = pickle.load(f)
         assert data.empty is False, "There was a mistake during the preparation of the data for the pb algorithm"
+        # imported here so that TensorFlow is only loaded when the PB model is used
+        from delab_trees.training_alg_pb import train_pb
         applied_model = train_pb(data)
 
         result = applied_model.pivot(columns='conversation_id', index='author', values="predictions").to_dict()

@@ -20,3 +20,14 @@ class TreeManagerRemoveTestCase(unittest.TestCase):
         assert 6 not in manager.trees  # tree 6 is not connected
         assert len(manager.trees) > 0
         assert set(manager.df["tree_id"]) == set(manager.trees.keys())
+
+
+class ImportTestCase(unittest.TestCase):
+
+    def test_import_does_not_load_tensorflow(self):
+        # TensorFlow is only needed for get_rb_vision() / get_pb_vision()
+        import subprocess
+        import sys
+        code = "import sys, delab_trees; sys.exit('tensorflow' in sys.modules or 'keras' in sys.modules)"
+        result = subprocess.run([sys.executable, "-c", code])
+        assert result.returncode == 0
