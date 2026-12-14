@@ -10,8 +10,9 @@ class DuoFlowAlgorithmTestCase(unittest.TestCase):
         self.manager = get_social_media_trees(n=10)
 
     def test_load_trees(self):
+        # issue #12: n was overwritten with a random integer
         n_trees_loaded = len(self.manager.trees)
-        # assert n_trees_loaded == 10
+        assert n_trees_loaded == 10
 
     def test_tree_structures(self):
         for tree_id, tree in self.manager.trees.items():
