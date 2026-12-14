@@ -180,7 +180,11 @@ class DelabTree:
         return root_node
 
     def as_biggest_connected_tree(self, stateless=True):
-        """Finds and returns the largest connected component of the reply graph."""
+        """
+        Finds the largest weakly connected component of the reply graph that is a tree.
+        Returns it as a DiGraph (stateless=True), or replaces this tree's reply graph and table
+        with it and returns self (stateless=False).
+        """
         G = self.reply_graph
 
         # initialize variables to keep track of the largest tree found so far
@@ -188,7 +192,7 @@ class DelabTree:
         largest_tree = None
 
         # iterate over the connected components of the graph
-        for component in nx.connected_components(G):
+        for component in nx.weakly_connected_components(G):
             # check if the component has the tree property
             if nx.is_tree(G.subgraph(component)):
                 # calculate the size of the tree
@@ -197,6 +201,8 @@ class DelabTree:
                 if tree_size > largest_tree_size:
                     largest_tree_size = tree_size
                     largest_tree = component
+        if largest_tree is not None:
+            largest_tree = G.subgraph(largest_tree).copy()
         if not stateless:
             self.reply_graph = largest_tree
             self.__update_df()

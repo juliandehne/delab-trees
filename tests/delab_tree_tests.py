@@ -100,3 +100,20 @@ class AverageAuthorMetricsTestCase(unittest.TestCase):
         average = tree.get_average_author_metrics()
         assert average.betweenness_centrality == statistics.mean(m.betweenness_centrality for m in per_author)
         assert average.baseline_author_vision == statistics.mean(m.baseline_author_vision for m in per_author)
+
+
+class BiggestConnectedTreeTestCase(unittest.TestCase):
+
+    def test_biggest_connected_tree_of_directed_reply_graph(self):
+        # issue #10: nx.connected_components is not implemented for the directed reply graph
+        import networkx as nx
+        manager = get_test_manager()
+        # tree 6: 1 <- 2 and 42 <- 3 <- 4, where 42 is a parent without a row
+        tree: DelabTree = manager.trees[6]
+        biggest = tree.as_biggest_connected_tree()
+        assert isinstance(biggest, nx.DiGraph)
+        assert set(biggest.nodes) == {"42.0", "3.0", "4.0"}
+
+        tree.as_biggest_connected_tree(stateless=False)
+        assert set(tree.reply_graph.nodes) == {"42.0", "3.0", "4.0"}
+        assert set(tree.df["post_id"]) == {"3.0", "4.0"}
