@@ -2,6 +2,8 @@ import unittest
 
 from delab_trees.delab_tree import DelabTree
 from delab_trees.test_data_manager import get_test_manager, get_test_tree
+import networkx as nx
+import statistics
 
 
 class DelabTreeConstructionTestCase(unittest.TestCase):
@@ -85,28 +87,16 @@ class DelabTreeConstructionTestCase(unittest.TestCase):
         """
         pass
 
-
-if __name__ == '__main__':
-    unittest.main()
-
-
-class AverageAuthorMetricsTestCase(unittest.TestCase):
-
     def test_average_author_metrics_are_means_of_values(self):
         # issue #6: betweenness and baseline vision were averaged over the author ids
-        import statistics
         tree: DelabTree = get_test_tree()
         per_author = tree.get_author_metrics().values()
         average = tree.get_average_author_metrics()
         assert average.betweenness_centrality == statistics.mean(m.betweenness_centrality for m in per_author)
         assert average.baseline_author_vision == statistics.mean(m.baseline_author_vision for m in per_author)
 
-
-class BiggestConnectedTreeTestCase(unittest.TestCase):
-
     def test_biggest_connected_tree_of_directed_reply_graph(self):
         # issue #10: nx.connected_components is not implemented for the directed reply graph
-        import networkx as nx
         manager = get_test_manager()
         # tree 6: 1 <- 2 and 42 <- 3 <- 4, where 42 is a parent without a row
         tree: DelabTree = manager.trees[6]
